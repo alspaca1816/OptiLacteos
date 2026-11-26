@@ -1,0 +1,15 @@
+# OptiLácteos — dependencias del backend (Fase 3: núcleo de optimización)
+# Python >= 3.10 requerido.
+
+# Motor de optimización.
+# PuLP 2.x incluye el binario del solver CBC; PuLP >= 4 lo retiró y exige
+# un CBC instalado en el sistema, por eso se fija el rango 2.9.x para
+# garantizar una instalación reproducible en entornos académicos.
+pulp>=2.9.0,<3.0
+
+# Suite de pruebas.
+pytest>=8.0
+
+# Las dependencias de la Fase 4 (fastapi, uvicorn, sqlalchemy, alembic,
+# pymysql, pydantic-settings y httpx para las pruebas de API) se añadirán
+# en esta misma sección cuando se implemente la aplicación.
