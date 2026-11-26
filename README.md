@@ -17,7 +17,7 @@ contribución, respetando leche cruda, mano de obra, maquinaria y demanda.
 | 1. Análisis y especificación | Modelo validado dimensionalmente, supuestos, requisitos, criterios de aceptación | Completada — `docs/fase1_analisis.md` |
 | 2. Diseño | Arquitectura, modelo de datos, contratos de API, interfaz, estrategia de pruebas | Completada — `docs/fase2_diseno.md` |
 | 3. Validación matemática | Núcleo de optimización PuLP+CBC, 67 pruebas, certificados de optimalidad | Completada — `docs/fase3_validacion.md` |
-| 4. Implementación de la aplicación | **MVP funcional**: API FastAPI + interfaz Bootstrap 5 + 26 pruebas de integración (93 en total). Sin persistencia: el diseño la incorpora en la Fase 5 sin cambios de arquitectura | **MVP entregado** |
+| 4. Implementación de la aplicación | **MVP funcional**: API FastAPI + interfaz Bootstrap 5 + 27 pruebas de integración (94 en total). Sin persistencia: el diseño la incorpora en la Fase 5 sin cambios de arquitectura | **MVP entregado** |
 | 5. Verificación integral | Persistencia MySQL/SQLAlchemy, historial, comparaciones, reportes | Pendiente |
 | 6. Documentación y entrega | Manuales, despliegue, demostración | Pendiente |
 
@@ -47,7 +47,7 @@ optilacteos/
 │   │   ├── services/         # Orquestación API <-> núcleo
 │   │   ├── config.py         # Ajustes por variables de entorno
 │   │   └── main.py           # Fábrica de la aplicación FastAPI
-│   ├── tests/                # Suite pytest (93 pruebas: 67 núcleo + 26 API)
+│   ├── tests/                # Suite pytest (94 pruebas: 67 núcleo + 27 API)
 │   ├── pytest.ini
 │   └── requirements.txt
 ├── docs/                     # Documentación por fases + evidencias
@@ -99,7 +99,7 @@ Demostración sugerida (5 minutos):
    NO ACOTADO con explicación.
 5. Poner un margen negativo → 422 con todos los errores listados.
 
-## Ejecutar la suite de pruebas (93 pruebas)
+## Ejecutar la suite de pruebas (94 pruebas)
 
 ```bash
 cd backend
