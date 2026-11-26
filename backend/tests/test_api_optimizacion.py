@@ -314,3 +314,46 @@ def test_duracion_y_mensaje_siempre_presentes(cliente, peticion_base, estado_esp
     assert cuerpo["duracion_ms"] >= 0.0
     assert cuerpo["fingerprint"] != ""
     assert cuerpo["interpretacion"] != ""
+
+
+# ---------------------------------------------------------------------------
+# Fallo técnico del solver (500 ERROR_SOLVER controlado)
+# ---------------------------------------------------------------------------
+
+def test_error_solver_responde_500_con_trazabilidad(cliente, peticion_base, monkeypatch):
+    """Un fallo técnico produce 500 controlado con el resultado del núcleo.
+
+    Se fuerza con monkeypatch el valor de retorno de ``resolver`` (un
+    ``ResultadoOptimizacion`` con ERROR_SOLVER/FALLIDA, tal como lo produce
+    el núcleo ante un fallo real de CBC). No se simulan datos de solución.
+    """
+    from app.optimization import (
+        EstadoEjecucion, EstadoSolver, ResultadoOptimizacion,
+    )
+    import app.services.optimizacion as servicio
+
+    def _resolver_roto(parametros, **_):
+        return ResultadoOptimizacion(
+            estado_solver=EstadoSolver.ERROR_SOLVER,
+            estado_ejecucion=EstadoEjecucion.FALLIDA,
+            interpretacion=(
+                "La optimización no pudo completarse por un fallo técnico del "
+                "solver. El error quedó registrado; no se generaron resultados."
+            ),
+            duracion_ms=1.0,
+            fingerprint="huella-de-prueba",
+            mensaje="PulpSolverError: CBC no disponible (forzado en prueba)",
+        )
+
+    monkeypatch.setattr(servicio, "resolver", _resolver_roto)
+    respuesta = cliente.post("/api/optimizar", json=peticion_base)
+    assert respuesta.status_code == 500
+    cuerpo = respuesta.json()
+    assert cuerpo["error"]["codigo"] == "ERROR_SOLVER"
+    # Trazabilidad del núcleo preservada en la respuesta.
+    resultado = cuerpo["resultado"]
+    assert resultado["estado_solver"] == "ERROR_SOLVER"
+    assert resultado["estado_ejecucion"] == "FALLIDA"
+    assert resultado["z"] is None
+    assert resultado["cantidades"] == {}
+    assert "fallo técnico" in resultado["interpretacion"]
