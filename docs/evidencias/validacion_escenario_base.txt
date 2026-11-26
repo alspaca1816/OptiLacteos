@@ -1,0 +1,140 @@
+==============================================================================
+OPTILÁCTEOS — VALIDACIÓN FORMAL DEL ESCENARIO BASE (FASE 3)
+Fecha de ejecución: 26/11/2026 17:00:49 (hora de Colombia)
+==============================================================================
+
+==============================================================================
+1. PARÁMETROS DEL ESCENARIO (datos simulados del enunciado)
+==============================================================================
+Productos:
+  - Leche pasteurizada   (leche_pasteurizada): margen $900,00/L, demanda máx. 600 L/día
+  - Yogur                (yogur): margen $1.800,00/L, demanda máx. 300 L/día
+  - Queso                (queso): margen $6.000,00/kg, demanda máx. 50 kg/día
+Recursos:
+  - Leche cruda          (leche_cruda): 1.000 L/día disponibles
+  - Mano de obra         (mano_obra): 40 h/día disponibles
+  - Maquinaria           (maquinaria): 30 h/día disponibles
+Matriz de consumos (unidades de recurso por unidad de producto):
+                       leche_cruda     mano_obra    maquinaria
+  leche_pasteurizada          1.00          0.02          0.01
+  yogur                       1.00          0.04          0.03
+  queso                      10.00          0.25          0.20
+Huella de parámetros (fingerprint): dc7c153bc7800179…
+
+==============================================================================
+2. RESULTADO DEL SOLVER (PuLP + CBC)
+==============================================================================
+Estado del solver : OPTIMO   |   Ejecución: COMPLETADA   |   Duración: 4.73 ms
+[OK   ] El solver reporta estado ÓPTIMO
+
+Solución encontrada por el optimizador:
+  x_leche_pasteurizada =      600 L
+  x_yogur              =      300 L
+  x_queso              =       10 kg
+Z (margen total)  = $1.140.000,00 COP/día
+
+==============================================================================
+3. CONTRASTE CON LA SOLUCIÓN DE REFERENCIA DEL ENUNCIADO
+==============================================================================
+[OK   ] x de 'leche_pasteurizada': solver 600 vs enunciado 600
+[OK   ] x de 'yogur': solver 300 vs enunciado 300
+[OK   ] x de 'queso': solver 10 vs enunciado 10
+[OK   ] Z: solver $1.140.000,00 vs enunciado $1.140.000,00
+
+==============================================================================
+4. VERIFICACIÓN MANUAL DE RESTRICCIONES (evaluadas a mano)
+==============================================================================
+Evaluación de cada restricción en (600, 300, 10), calculada a mano:
+  R1 Leche cruda     600 + 300 + 10×10                = 1,000.0 ≤ 1,000.0 cumple
+  R2 Mano de obra    0,02×600 + 0,04×300 + 0,25×10    =    26.5 ≤    40.0 cumple
+  R3 Maquinaria      0,01×600 + 0,03×300 + 0,20×10    =    17.0 ≤    30.0 cumple
+  R4 Dem. máx. leche 600                              =   600.0 ≤   600.0 cumple
+  R5 Dem. máx. yogur 300                              =   300.0 ≤   300.0 cumple
+  R6 Dem. máx. queso 10                               =    10.0 ≤    50.0 cumple
+  Z manual          900×600 + 1800×300 + 6000×10 = 1,140,000
+[OK   ] La Z manual del enunciado coincide con la aritmética
+
+Tabla completa reportada por el optimizador:
+  Restricción                       LHS        RHS   Holgura  Activa      Dual
+  Leche cruda                  1,000.00    1,000.0      0.00      SÍ   $600,00
+  Mano de obra                    26.50       40.0     13.50      no     $0,00
+  Maquinaria                      17.00       30.0     13.00      no     $0,00
+  Demanda máxima de Leche pasteurizada     600.00      600.0      0.00      SÍ   $300,00
+  Demanda máxima de Yogur        300.00      300.0      0.00      SÍ $1.200,00
+  Demanda máxima de Queso         10.00       50.0     40.00      no     $0,00
+
+Holguras del solver vs holguras calculadas a mano:
+[OK   ] Holgura de leche_cruda: solver 0 vs manual 0
+[OK   ] Holgura de mano_obra: solver 13.5 vs manual 13.5
+[OK   ] Holgura de maquinaria: solver 13 vs manual 13
+[OK   ] Holgura de leche_pasteurizada: solver 0 vs manual 0
+[OK   ] Holgura de yogur: solver 0 vs manual 0
+[OK   ] Holgura de queso: solver 40 vs manual 40
+
+==============================================================================
+5. VERIFICACIÓN INDEPENDIENTE (recalculada fuera del solver)
+==============================================================================
+Z del solver                 : $1.140.000,00
+Z recalculada desde x y márgenes: $1.140.000,00
+Diferencia                   : 0.00e+00
+Todas las restricciones satisfechas : True
+No negatividad                     : True
+Consistencia Z                     : True
+Consistencia de restricciones       : True
+[OK   ] La verificación independiente es correcta en todos los frentes
+
+==============================================================================
+6. CERTIFICADO DE OPTIMALIDAD
+==============================================================================
+Dualidad fuerte : Σ (dual × lado derecho) = $1.140.000,00 vs Z = $1.140.000,00
+[OK   ] Dualidad fuerte: Σ y·b = Z
+Holgura complementaria (holgura > 0 implica dual = 0 y viceversa):
+  verificada sobre las 6 restricciones: SÍ
+[OK   ] Holgura complementaria satisfecha
+Precios duales vs certificado teórico del análisis dual:
+[OK   ] Dual de leche_cruda: solver 600 vs teórico 600
+[OK   ] Dual de mano_obra: solver 0 vs teórico 0
+[OK   ] Dual de maquinaria: solver 0 vs teórico 0
+[OK   ] Dual de leche_pasteurizada: solver 300 vs teórico 300
+[OK   ] Dual de yogur: solver 1200 vs teórico 1200
+[OK   ] Dual de queso: solver 0 vs teórico 0
+Enumeración exhaustiva de vértices (independiente del solver):
+  Sistemas evaluados        : 84 (C(9,3))
+  Sistemas singulares       : 21
+  Vértices factibles únicos : 10
+  Mejor vértice             : (600, 300, 10)
+  Z del mejor vértice       : $1.140.000,00
+  Óptimo único              : SÍ
+  ¿Coincide con el solver?  : SÍ
+[OK   ] La enumeración exhaustiva reproduce el Z del solver
+[OK   ] El óptimo es único (un solo vértice alcanza el máximo)
+
+==============================================================================
+7. SENSIBILIDAD (perturbaciones dentro del rango de validez)
+==============================================================================
+Se aumenta la disponibilidad de leche cruda y se re-optimiza:
+   Δ leche (L)       Z esperado       Z obtenido  ¿$600/L?
+             1    $1.140.600,00    $1.140.600,00        SÍ
+[OK   ] Sensibilidad lineal con Δ=1 L de leche cruda
+            10    $1.146.000,00    $1.146.000,00        SÍ
+[OK   ] Sensibilidad lineal con Δ=10 L de leche cruda
+           100    $1.200.000,00    $1.200.000,00        SÍ
+[OK   ] Sensibilidad lineal con Δ=100 L de leche cruda
+
+==============================================================================
+8. UTILIZACIÓN DE RECURSOS
+==============================================================================
+  Leche cruda     1.000 /    1.000 L  100.00%  ████████████████████
+  Mano de obra    26,50 /       40 h   66.25%  █████████████
+  Maquinaria         17 /       30 h   56.67%  ███████████
+
+==============================================================================
+9. INTERPRETACIÓN EMPRESARIAL (generada por el núcleo)
+==============================================================================
+Plan de producción diario recomendado: 600 L de leche pasteurizada, 300 L de yogur, 10 kg de queso. Margen de contribución máximo esperado: $1.140.000,00 COP por día. La decisión está condicionada por (restricciones activas): leche cruda; demanda máxima de leche pasteurizada; demanda máxima de yogur. No condicionan la decisión: mano de obra con holgura de 13,50 h; maquinaria con holgura de 13 h; demanda máxima de queso con holgura de 40 kg. Análisis de sensibilidad (precios duales, válidos mientras la mezcla óptima no cambie): cada L adicional de leche cruda cambiaría el margen en $600,00; ampliar la demanda máxima de leche pasteurizada en una unidad cambiaría el margen en $300,00; ampliar la demanda máxima de yogur en una unidad cambiaría el margen en $1.200,00.
+
+==============================================================================
+RESULTADO: TODAS LAS VERIFICACIONES PASARON.
+El optimizador reproduce la solución de referencia del enunciado
+(x1=600 L, x2=300 L, x3=10 kg, Z=$1.140.000) sin valores codificados.
+==============================================================================
