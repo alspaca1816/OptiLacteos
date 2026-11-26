@@ -1,0 +1,143 @@
+/* ==========================================================================
+   OptiLácteos — estilos propios (sobre Bootstrap 5)
+   Convenciones Fase 2 §9.3: cifras es-CO, estados visibles, contraste AA.
+   ========================================================================== */
+
+:root {
+  --ol-verde: #2e7d32;
+  --ol-verde-claro: #e8f5e9;
+  --ol-borde: #dee2e6;
+}
+
+body {
+  background-color: #f6f8f6;
+}
+
+/* ---------- Formulario de parámetros ---------- */
+
+.tabla-parametros input {
+  min-width: 4.2rem;
+}
+
+.tabla-parametros input.form-control:invalid,
+.tabla-parametros input.es-invalido {
+  border-color: #dc3545;
+  background-image: none;
+}
+
+/* Código no editable una vez cargado desde el escenario base: se marca
+   visualmente como identificador. */
+.tabla-parametros input.codigo {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+/* Matriz de consumos: celdas compactas y numéricas. */
+#cuerpo-consumos input {
+  text-align: right;
+  min-width: 4.5rem;
+  max-width: 6.5rem;
+}
+
+#encabezado-consumos th {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78em;
+  white-space: nowrap;
+}
+
+#cuerpo-consumos th {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82em;
+  white-space: nowrap;
+}
+
+/* ---------- Tarjetas de resultado ---------- */
+
+.kpi .card-body {
+  padding: 0.9rem 1.1rem;
+}
+
+.kpi-margen {
+  background: linear-gradient(135deg, var(--ol-verde-claro), #ffffff 70%);
+  border-left: 4px solid var(--ol-verde) !important;
+}
+
+/* Barras de producción (CSS puro, sin Chart.js). */
+.barra-fila {
+  display: grid;
+  grid-template-columns: minmax(7rem, 14rem) 1fr minmax(6rem, auto);
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.barra-pista {
+  background-color: #eef2ee;
+  border-radius: 0.45rem;
+  height: 1.5rem;
+  overflow: hidden;
+}
+
+.barra-relleno {
+  background: linear-gradient(90deg, #66bb6a, #2e7d32);
+  border-radius: 0.45rem;
+  height: 100%;
+  min-width: 2px;
+  transition: width 0.5s ease;
+}
+
+.barra-valor {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Barras de utilización de recursos. */
+.util-fila .barra-relleno.saturada {
+  background: linear-gradient(90deg, #ffb74d, #e65100);
+}
+
+/* ---------- Badges de estado del solver ---------- */
+
+.badge.estado-OPTIMO        { background-color: #2e7d32; color: #fff; }
+.badge.estado-INViable      { background-color: #c62828; color: #fff; }
+.badge.estado-NO_ACOTADO    { background-color: #ef6c00; color: #fff; }
+.badge.estado-SIN_SOLUCION  { background-color: #6c757d; color: #fff; }
+.badge.estado-ERROR_SOLVER  { background-color: #212529; color: #fff; }
+
+/* Texto monoespaciado para huellas e identificadores. */
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+/* Interpretación: primer arranque en negrita para lectura gerencial. */
+#texto-interpretacion strong.entrada {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+/* Lista de certificados: iconos de verificación. */
+.lista-certificados li {
+  padding-left: 1.4rem;
+  position: relative;
+  margin-bottom: 0.3rem;
+}
+
+.lista-certificados li::before {
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+
+.lista-certificados li.ok::before    { content: "\2714"; color: #2e7d32; }
+.lista-certificados li.fallo::before { content: "\2716"; color: #c62828; }
+.lista-certificados li.info::before  { content: "\2139"; color: #0d6efd; }
+
+/* Impresión del reporte de resultado. */
+@media print {
+  header, footer, #btn-ejecutar, #btn-cargar-base, #btn-limpiar,
+  .card-footer, details {
+    display: none !important;
+  }
+  .card { box-shadow: none !important; border: 1px solid #ccc !important; }
+}

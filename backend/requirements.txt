@@ -1,4 +1,4 @@
-# OptiLácteos — dependencias del backend (Fase 3: núcleo de optimización)
+# OptiLácteos — dependencias del backend
 # Python >= 3.10 requerido.
 
 # Motor de optimización.
@@ -7,9 +7,15 @@
 # garantizar una instalación reproducible en entornos académicos.
 pulp>=2.9.0,<3.0
 
+# API y servidor (MVP).
+fastapi>=0.115,<1.0
+uvicorn>=0.30,<1.0
+pydantic>=2.7,<3.0
+pydantic-settings>=2.3,<3.0
+
 # Suite de pruebas.
 pytest>=8.0
+httpx>=0.27,<1.0        # cliente de pruebas de la API (TestClient)
 
-# Las dependencias de la Fase 4 (fastapi, uvicorn, sqlalchemy, alembic,
-# pymysql, pydantic-settings y httpx para las pruebas de API) se añadirán
-# en esta misma sección cuando se implemente la aplicación.
+# Las dependencias de la Fase 5 (sqlalchemy, alembic, pymysql) se añadirán
+# cuando se incorpore la persistencia MySQL.
