@@ -58,14 +58,6 @@ const UI = (() => {
      FORMULARIO DE PARÁMETROS
      ===================================================================== */
 
-  const CLASES_ESTADO = {
-    OPTIMO: "text-bg-success",
-    INViable: "text-bg-danger",
-    NO_ACOTADO: "text-bg-warning text-dark",
-    SIN_SOLUCION: "text-bg-secondary",
-    ERROR_SOLVER: "text-bg-dark",
-  };
-
   const ETIQUETAS_ESTADO = {
     OPTIMO: "ÓPTIMO",
     INViable: "INVIABLE",
@@ -74,13 +66,21 @@ const UI = (() => {
     ERROR_SOLVER: "ERROR DEL SOLVER",
   };
 
+  const ICONOS_ESTADO = {
+    OPTIMO: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.6"/><path d="m5.2 8.3 1.9 1.9 3.7-4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    INViable: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.6"/><path d="m5.8 5.8 4.4 4.4M10.2 5.8l-4.4 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    NO_ACOTADO: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M13 3H7.5M13 3v5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    SIN_SOLUCION: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.6"/><path d="M8 7v4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.7" r=".9" fill="currentColor"/></svg>',
+    ERROR_SOLVER: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.6 14.4 13.4H1.6L8 2.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.8v2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.5" r=".85" fill="currentColor"/></svg>',
+  };
+
   function filaProducto(p = {}) {
     return `<tr>
-      <td><input type="text" class="form-control form-control-sm codigo" data-campo="codigo" value="${escapar(p.codigo ?? "")}" placeholder="leche_pasteurizada" aria-label="Código del producto"></td>
-      <td><input type="text" class="form-control form-control-sm" data-campo="nombre" value="${escapar(p.nombre ?? "")}" placeholder="Leche pasteurizada" aria-label="Nombre del producto"></td>
+      <td><input type="text" class="form-control form-control-sm codigo" data-campo="codigo" value="${escapar(p.codigo ?? "")}" placeholder="leche" aria-label="Código del producto"></td>
+      <td><input type="text" class="form-control form-control-sm" data-campo="nombre" value="${escapar(p.nombre ?? "")}" placeholder="Leche" aria-label="Nombre del producto"></td>
       <td><input type="text" class="form-control form-control-sm" data-campo="unidad" value="${escapar(p.unidad ?? "")}" placeholder="L" aria-label="Unidad" style="max-width:5rem"></td>
       <td>${inputTexto(p.margen, { "data-campo": "margen", placeholder: "900", "aria-label": "Margen de contribución por unidad" })}</td>
-      <td>${inputTexto(p.demanda_max, { "data-campo": "demanda_max", placeholder: "600 o vacío", "aria-label": "Demanda máxima diaria" })}</td>
+      <td>${inputTexto(p.demanda_max, { "data-campo": "demanda_max", placeholder: "600", "aria-label": "Demanda máxima diaria (vacío = sin tope)" })}</td>
       <td>${inputTexto(p.demanda_min ?? 0, { "data-campo": "demanda_min", placeholder: "0", "aria-label": "Demanda mínima diaria" })}</td>
       <td class="text-center"><button class="btn btn-sm btn-outline-danger btn-quitar" type="button" title="Quitar producto" aria-label="Quitar producto">&times;</button></td>
     </tr>`;
@@ -88,7 +88,7 @@ const UI = (() => {
 
   function filaRecurso(r = {}) {
     return `<tr>
-      <td><input type="text" class="form-control form-control-sm codigo" data-campo="codigo" value="${escapar(r.codigo ?? "")}" placeholder="leche_cruda" aria-label="Código del recurso"></td>
+      <td><input type="text" class="form-control form-control-sm codigo" data-campo="codigo" value="${escapar(r.codigo ?? "")}" placeholder="leche" aria-label="Código del recurso"></td>
       <td><input type="text" class="form-control form-control-sm" data-campo="nombre" value="${escapar(r.nombre ?? "")}" placeholder="Leche cruda" aria-label="Nombre del recurso"></td>
       <td><input type="text" class="form-control form-control-sm" data-campo="unidad" value="${escapar(r.unidad ?? "")}" placeholder="L" aria-label="Unidad" style="max-width:5rem"></td>
       <td>${inputTexto(r.disponibilidad, { "data-campo": "disponibilidad", placeholder: "1000", "aria-label": "Disponibilidad diaria" })}</td>
@@ -147,10 +147,10 @@ const UI = (() => {
      RESULTADOS
      ===================================================================== */
 
-  function badgeEstado(estado) {
-    const clase = CLASES_ESTADO[estado] || "text-bg-secondary";
+  function badgeEstado(estado, conId = false) {
     const texto = ETIQUETAS_ESTADO[estado] || estado;
-    return `<span class="badge ${clase} estado-${escapar(estado)} p-2">${texto}</span>`;
+    const id = conId ? ' id="badge-estado-solver"' : "";
+    return `<span${id} class="badge chip-estado estado-${escapar(estado)}">${ICONOS_ESTADO[estado] || ""}${texto}</span>`;
   }
 
   function mostrarEstadoInicial(visible) {
@@ -160,13 +160,14 @@ const UI = (() => {
 
   /** Cabecera de estado: badges y huella de parámetros. */
   function pintarCabeceraResultado(r) {
-    $("badge-estado-solver").outerHTML =
-      `<span id="badge-estado-solver" class="badge fs-6">${badgeEstado(r.estado_solver)}</span>`;
+    const panel = $("panel-resultado");
+    if (panel) panel.dataset.estado = r.estado_solver;
+    $("badge-estado-solver").outerHTML = badgeEstado(r.estado_solver, true);
     $("badge-estado-ejecucion").textContent =
       r.estado_ejecucion === "COMPLETADA" ? "Ejecución completada" : "Ejecución fallida";
     $("badge-duracion").textContent = `Resuelto en ${duracion(r.duracion_ms)}`;
     $("texto-fingerprint").innerHTML =
-      `Huella de parámetros: <span class="mono">${escapar(r.fingerprint.slice(0, 16))}…</span>`;
+      `Huella de parámetros <span class="mono">${escapar(r.fingerprint.slice(0, 16))}…</span>`;
   }
 
   /** KPIs superiores (solo óptimo). */
@@ -229,14 +230,14 @@ const UI = (() => {
       const unidad = c.tipo === "RECURSO" ? (unidadRecurso[c.codigo] || "") : (unidadProducto[c.codigo] || "");
       const dual = (c.precio_dual !== null && c.precio_dual !== undefined)
         ? fmtCOP.format(Math.abs(c.precio_dual)) : "—";
-      return `<tr class="${c.activa ? "table-danger" : ""}">
-        <td>${escapar(c.nombre)}
-          <div class="small text-body-secondary">${escapar(c.descripcion)}</div></td>
-        <td class="text-end">${cantidad(c.valor_izquierdo)} / ${cantidad(c.lado_derecho)} ${escapar(unidad)}</td>
-        <td class="text-end">${cantidad(c.holgura)} ${escapar(unidad)}</td>
+      return `<tr class="${c.activa ? "restriccion-activa" : ""}">
+        <td><span class="fw-semibold">${escapar(c.nombre)}</span>
+          <div class="descripcion-restriccion">${escapar(c.descripcion)}</div></td>
+        <td class="text-end celda-numerica">${cantidad(c.valor_izquierdo)} / ${cantidad(c.lado_derecho)} <span class="text-body-secondary">${escapar(unidad)}</span></td>
+        <td class="text-end celda-numerica">${cantidad(c.holgura)} <span class="text-body-secondary">${escapar(unidad)}</span></td>
         <td class="text-center">${c.activa
-          ? '<span class="badge text-bg-danger">Activa</span>'
-          : '<span class="badge text-bg-secondary">Holgura</span>'}</td>
+          ? '<span class="chip chip-activa">Activa</span>'
+          : '<span class="chip chip-holgura">Holgura</span>'}</td>
         <td class="text-end" title="Cambio del margen por unidad adicional (rango de validez)">${dual}</td>
       </tr>`;
     }).join("");
@@ -279,7 +280,7 @@ const UI = (() => {
         v.correcta ? "La solución es aritméticamente coherente y factible"
                    : "La verificación detectó inconsistencias: no use este resultado"));
       $("lista-verificacion").innerHTML = items.join("");
-      $("lista-verificacion").className = "list-unstyled small mb-0 lista-certificados";
+      $("lista-verificacion").className = "list-unstyled mb-0 lista-certificados";
     }
 
     // Enumeración exhaustiva de vértices.
@@ -303,19 +304,26 @@ const UI = (() => {
         }
       }
       $("lista-enumeracion").innerHTML = items.join("");
-      $("lista-enumeracion").className = "list-unstyled small mb-0 lista-certificados";
+      $("lista-enumeracion").className = "list-unstyled mb-0 lista-certificados";
     }
   }
 
-  /** Interpretación empresarial: primera frase destacada. */
+  /** Interpretación empresarial: entrada destacada + puntos por oración. */
   function pintarInterpretacion(texto) {
     if (!texto) { $("tarjeta-interpretacion").hidden = true; return; }
     $("tarjeta-interpretacion").hidden = false;
-    const corte = texto.indexOf(". ");
-    const entrada = corte > 0 ? texto.slice(0, corte + 1) : texto;
-    const resto = corte > 0 ? texto.slice(corte + 2) : "";
+    // Presentación: primera oración como entrada destacada, el resto como
+    // puntos legibles. El texto proviene del núcleo sin modificaciones.
+    const oraciones = texto
+      .split(/(?<=\.)\s+/)
+      .map((o) => o.trim())
+      .filter(Boolean);
+    const entrada = oraciones.shift() || texto;
+    const puntos = oraciones.length
+      ? `<ul>${oraciones.map((o) => `<li>${escapar(o)}</li>`).join("")}</ul>`
+      : "";
     $("texto-interpretacion").innerHTML =
-      `<strong class="entrada">${escapar(entrada)}</strong>${escapar(resto)}`;
+      `<strong class="entrada">${escapar(entrada)}</strong>${puntos}`;
   }
 
   /** Resultado completo (raíz del render). */
@@ -339,16 +347,21 @@ const UI = (() => {
 
   /* ---------- Avisos ---------- */
 
+  const ICONOS_AVISO = {
+    error: '<svg class="icono-aviso" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.2 17.6 16.6H2.4L10 3.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 8v3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="14.1" r=".95" fill="currentColor"/></svg>',
+    exito: '<svg class="icono-aviso" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.3" stroke="currentColor" stroke-width="1.6"/><path d="m6.7 10.3 2.2 2.2 4.3-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    info: '<svg class="icono-aviso" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.3" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="6.3" r="1" fill="currentColor"/></svg>',
+  };
+
   function aviso(tipo, titulo, detalles = []) {
-    const iconos = { error: "&#9888;", exito: "&#10004;", info: "&#9432;" };
     const clases = { error: "danger", exito: "success", info: "primary" };
     const lista = detalles.length
-      ? `<ul class="mb-0 mt-1">${detalles.map((d) => `<li>${escapar(d)}</li>`).join("")}</ul>`
+      ? `<ul class="mb-0">${detalles.map((d) => `<li>${escapar(d)}</li>`).join("")}</ul>`
       : "";
     const div = document.createElement("div");
-    div.className = `alert alert-${clases[tipo]} alert-dismissible shadow-sm`;
+    div.className = `alert alert-${clases[tipo]} alert-dismissible`;
     div.setAttribute("role", "alert");
-    div.innerHTML = `<div><strong>${iconos[tipo] || ""} ${escapar(titulo)}</strong>${lista}</div>
+    div.innerHTML = `<div class="cuerpo-aviso">${ICONOS_AVISO[tipo] || ""}<div><strong>${escapar(titulo)}</strong>${lista}</div></div>
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>`;
     $("zona-avisos").replaceChildren(div);
     div.scrollIntoView({ behavior: "smooth", block: "nearest" });

@@ -5,31 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OptiLácteos — Optimización de la producción</title>
   <meta name="description" content="Sistema de apoyo a la decisión para la planificación diaria de una empresa agroindustrial láctea mediante programación lineal.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='8' fill='%231E5B3C'/%3E%3Crect x='8' y='17' width='4' height='9' rx='1.5' fill='%23A7D3B8'/%3E%3Crect x='15' y='12' width='4' height='14' rx='1.5' fill='%23DFF0E5'/%3E%3Crect x='22' y='7' width='4' height='19' rx='1.5' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="preload" href="/vendor/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/vendor/css/bootstrap.min.css">
   <link rel="stylesheet" href="/css/estilos.css">
 </head>
 <body data-bs-theme="light">
 
 <!-- ===================== ENCABEZADO ===================== -->
-<header class="navbar navbar-expand-lg navbar-dark bg-success sticky-top shadow-sm">
-  <div class="container-fluid px-3">
-    <span class="navbar-brand fw-semibold">
-      <span class="brand-icon" aria-hidden="true">&#128306;</span>
-      OptiL&aacute;cteos
-      <span class="d-none d-md-inline small fw-normal opacity-75">
-        &nbsp;· Programaci&oacute;n lineal para la agroindustria l&aacute;ctea
+<header class="encabezado-app">
+  <div class="contenedor-header">
+
+    <a class="marca" href="#" aria-label="OptiLácteos">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+        <rect width="34" height="34" rx="8" fill="#1E5B3C"/>
+        <rect x="8" y="17" width="4" height="9" rx="1.5" fill="#A7D3B8"/>
+        <rect x="15" y="12" width="4" height="14" rx="1.5" fill="#DFF0E5"/>
+        <rect x="22" y="7" width="4" height="19" rx="1.5" fill="#FFFFFF"/>
+      </svg>
+      <span class="marca-texto">
+        <span class="marca-nombre">OptiL&aacute;cteos</span>
+        <span class="marca-sub">Optimizaci&oacute;n de la producci&oacute;n l&aacute;ctea</span>
       </span>
-    </span>
-    <div class="d-flex align-items-center gap-2">
-      <span id="badge-api" class="badge text-bg-light text-success-emphasis" title="Estado de la API">
-        <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
-        Conectando…
-      </span>
-    </div>
+    </a>
+
+    <nav class="nav-secciones d-none d-md-flex" aria-label="Secciones de la página">
+      <a class="enlace-seccion activo" href="#seccion-escenario" data-destino="seccion-escenario">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4.5h7.2M13 4.5h1M2 11.5h2.2M8 11.5h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="11" cy="4.5" r="1.9" stroke="currentColor" stroke-width="1.5"/><circle cx="5.5" cy="11.5" r="1.9" stroke="currentColor" stroke-width="1.5"/></svg>
+        Escenario
+      </a>
+      <a class="enlace-seccion" href="#seccion-resultados" data-destino="seccion-resultados">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 14h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.5 11.5V7.5M8 11.5V3.5M11.5 11.5V6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        Resultados
+      </a>
+    </nav>
+
+    <span id="badge-api" class="badge" title="Estado de la API">Conectando…</span>
   </div>
 </header>
 
 <main class="container-fluid px-3 px-lg-4 py-4" style="max-width: 1400px;">
+
+  <!-- ===================== CABECERA DE PÁGINA ===================== -->
+  <div class="cabecera-pagina">
+    <div>
+      <h1 class="titulo-pagina">Planificaci&oacute;n diaria de producci&oacute;n</h1>
+      <p class="descripcion-pagina">
+        Defina el escenario, ejecute el modelo de programaci&oacute;n lineal y consulte
+        la soluci&oacute;n &oacute;ptima con sus restricciones, certificados e interpretaci&oacute;n empresarial.
+      </p>
+    </div>
+    <span class="chip-contexto d-none d-lg-inline-flex">Programaci&oacute;n lineal &middot; PuLP + CBC</span>
+  </div>
 
   <!-- ===================== AVISOS GLOBALES ===================== -->
   <div id="zona-avisos" class="mb-3" aria-live="polite"></div>
@@ -37,33 +64,33 @@
   <div class="row g-4">
 
     <!-- ===================== COLUMNA: PARÁMETROS ===================== -->
-    <section class="col-12 col-xl-5" aria-label="Parámetros del escenario">
+    <section id="seccion-escenario" class="col-12 col-xl-6" aria-label="Parámetros del escenario">
 
-      <div class="card border-0 shadow-sm mb-4">
-        <div class="card-header bg-white border-bottom-0 pt-3">
-          <h2 class="h5 mb-1">1 · Par&aacute;metros del escenario</h2>
-          <p class="text-body-secondary small mb-0">
+      <div class="card tarjeta mb-4">
+        <div class="card-header">
+          <h2 class="titulo-seccion"><span class="chip-paso">1</span>Par&aacute;metros del escenario</h2>
+          <p class="descripcion-seccion">
             Defina productos, recursos compartidos y consumos unitarios. La validaci&oacute;n
             definitiva la hace el servidor; el formulario solo ayuda a completarla.
           </p>
         </div>
-        <div class="card-body pt-2">
+        <div class="card-body">
 
           <!-- Productos -->
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <h3 class="h6 mb-0">Productos</h3>
-            <button id="btn-agregar-producto" class="btn btn-sm btn-outline-success" type="button">+ Producto</button>
+          <div class="subseccion-cabecera">
+            <h3 class="subseccion-titulo">Productos</h3>
+            <button id="btn-agregar-producto" class="btn btn-sm btn-anadir" type="button">+ Producto</button>
           </div>
           <div class="table-responsive mb-2">
-            <table class="table table-sm table-bordered align-middle tabla-parametros" aria-label="Productos del escenario">
-              <thead class="table-light">
+            <table class="table table-sm table-bordered align-middle tabla-parametros tabla-fija-productos" aria-label="Productos del escenario">
+              <thead>
                 <tr>
-                  <th style="min-width:8.5rem">C&oacute;digo</th>
-                  <th style="min-width:9rem">Nombre</th>
-                  <th style="min-width:4.2rem">Unidad</th>
-                  <th style="min-width:7rem">Margen <span class="text-body-secondary fw-normal">(COP/u)</span></th>
-                  <th style="min-width:7rem">Demanda m&aacute;x. <span class="text-body-secondary fw-normal">(&empty;=sin tope)</span></th>
-                  <th style="min-width:7rem">Demanda m&iacute;n.</th>
+                  <th>C&oacute;digo</th>
+                  <th>Nombre</th>
+                  <th style="min-width:3.2rem" title="Unidad de medida">Und.</th>
+                  <th>Margen <span class="pista-col">COP/u</span></th>
+                  <th>Demanda m&aacute;x. <span class="pista-col" title="Deje la celda vacía para indicar que no hay tope comercial">opcional</span></th>
+                  <th>Demanda m&iacute;n.</th>
                   <th></th>
                 </tr>
               </thead>
@@ -72,18 +99,18 @@
           </div>
 
           <!-- Recursos -->
-          <div class="d-flex justify-content-between align-items-center mb-2 mt-3">
-            <h3 class="h6 mb-0">Recursos compartidos</h3>
-            <button id="btn-agregar-recurso" class="btn btn-sm btn-outline-success" type="button">+ Recurso</button>
+          <div class="subseccion-cabecera mt-3">
+            <h3 class="subseccion-titulo">Recursos compartidos</h3>
+            <button id="btn-agregar-recurso" class="btn btn-sm btn-anadir" type="button">+ Recurso</button>
           </div>
           <div class="table-responsive">
-            <table class="table table-sm table-bordered align-middle tabla-parametros" aria-label="Recursos del escenario">
-              <thead class="table-light">
+            <table class="table table-sm table-bordered align-middle tabla-parametros tabla-fija-recursos" aria-label="Recursos del escenario">
+              <thead>
                 <tr>
-                  <th style="min-width:8.5rem">C&oacute;digo</th>
-                  <th style="min-width:9rem">Nombre</th>
-                  <th style="min-width:4.2rem">Unidad</th>
-                  <th style="min-width:9rem">Disponibilidad <span class="text-body-secondary fw-normal">/d&iacute;a</span></th>
+                  <th>C&oacute;digo</th>
+                  <th>Nombre</th>
+                  <th>Unidad</th>
+                  <th>Disponibilidad <span class="pista-col">por d&iacute;a</span></th>
                   <th></th>
                 </tr>
               </thead>
@@ -92,43 +119,45 @@
           </div>
 
           <!-- Consumos -->
-          <div class="d-flex justify-content-between align-items-center mb-2 mt-3">
-            <h3 class="h6 mb-0">
+          <div class="subseccion-cabecera mt-3">
+            <h3 class="subseccion-titulo">
               Consumos unitarios
-              <i class="text-body-secondary fw-normal small"
-                 title="Cantidad de cada recurso que consume fabricar una unidad de cada producto. Las celdas vacías equivalen a 0.">(&#9432;)</i>
+              <span class="pista-forma" title="Cantidad de cada recurso que consume fabricar una unidad de cada producto. Las celdas vacías equivalen a 0.">
+                <svg class="icono-info" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="4.8" r="0.9" fill="currentColor"/></svg>
+                <span class="visually-hidden">Ayuda sobre consumos unitarios</span>
+              </span>
             </h3>
           </div>
           <div class="table-responsive">
-            <table class="table table-sm table-bordered align-middle tabla-parametros" aria-label="Matriz de consumos unitarios">
-              <thead class="table-light" id="encabezado-consumos"></thead>
+            <table class="table table-sm table-bordered align-middle tabla-parametros tabla-fija-consumos" aria-label="Matriz de consumos unitarios">
+              <thead id="encabezado-consumos"></thead>
               <tbody id="cuerpo-consumos"></tbody>
             </table>
           </div>
-          <p class="text-body-secondary small mb-0">
+          <p class="nota-formulario mb-0">
             Celda vac&iacute;a = consumo 0. Los c&oacute;digos de la matriz corresponden a los
             productos (filas) y recursos (columnas) definidos arriba.
           </p>
 
         </div>
-        <div class="card-footer bg-white d-flex flex-wrap gap-2">
-          <button id="btn-cargar-base" class="btn btn-outline-success" type="button">
+        <div class="card-footer d-flex flex-wrap gap-2">
+          <button id="btn-cargar-base" class="btn btn-secundario" type="button">
             Cargar escenario base
           </button>
-          <button id="btn-ejecutar" class="btn btn-success fw-semibold px-4" type="button" disabled>
-            <span id="spinner-ejecutar" class="spinner-border spinner-border-sm me-1 d-none" role="status" aria-hidden="true"></span>
-            2 · Ejecutar optimizaci&oacute;n
+          <button id="btn-ejecutar" class="btn btn-primario px-4" type="button" disabled>
+            <span id="spinner-ejecutar" class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
+            <span class="chip-paso me-1">2</span>Ejecutar optimizaci&oacute;n
           </button>
-          <button id="btn-limpiar" class="btn btn-outline-secondary" type="button">Limpiar</button>
+          <button id="btn-limpiar" class="btn btn-fantasma" type="button">Limpiar</button>
         </div>
       </div>
 
       <!-- Ayuda -->
-      <details class="card border-0 shadow-sm">
-        <summary class="card-header bg-white h6 mb-0 py-3" style="cursor:pointer">
-          &iquest;Qu&eacute; significan los t&eacute;rminos del modelo?
+      <details class="card tarjeta detalles-ayuda">
+        <summary class="card-header">
+          <h2 class="titulo-seccion">&iquest;Qu&eacute; significan los t&eacute;rminos del modelo?</h2>
         </summary>
-        <div class="card-body small text-body-secondary">
+        <div class="card-body small">
           <dl class="row mb-0">
             <dt class="col-sm-4">Margen de contribuci&oacute;n</dt>
             <dd class="col-sm-8">Precio de venta menos costo variable por unidad producida (COP).</dd>
@@ -148,14 +177,21 @@
     </section>
 
     <!-- ===================== COLUMNA: RESULTADOS ===================== -->
-    <section class="col-12 col-xl-7" aria-label="Resultados de la optimización">
+    <section id="seccion-resultados" class="col-12 col-xl-6" aria-label="Resultados de la optimización">
 
       <!-- Estado inicial -->
-      <div id="estado-inicial" class="card border-0 shadow-sm text-center py-5">
-        <div class="card-body py-5 text-body-secondary">
-          <p class="display-6 mb-2">&#128202;</p>
-          <p class="h5 mb-1">A&uacute;n no hay resultados</p>
-          <p class="mb-0">
+      <div id="estado-inicial" class="card tarjeta">
+        <div class="card-body">
+          <div class="estado-vacio-ilustracion" aria-hidden="true">
+            <svg width="76" height="76" viewBox="0 0 76 76" fill="none">
+              <rect x="6" y="6" width="64" height="64" rx="14" fill="#E9F2EC"/>
+              <rect x="20" y="40" width="8" height="16" rx="3" fill="#9CC5AB"/>
+              <rect x="34" y="32" width="8" height="24" rx="3" fill="#5F9B76"/>
+              <rect x="48" y="22" width="8" height="34" rx="3" fill="#1E5B3C"/>
+            </svg>
+          </div>
+          <p class="estado-vacio-titulo">A&uacute;n no hay resultados</p>
+          <p class="estado-vacio-texto">
             Cargue el escenario base o defina sus propios par&aacute;metros y ejecute la optimizaci&oacute;n.
           </p>
         </div>
@@ -165,57 +201,58 @@
       <div id="panel-resultado" class="d-none">
 
         <!-- Estado y trazabilidad -->
-        <div class="card border-0 shadow-sm mb-3">
+        <div class="card tarjeta mb-3" id="tarjeta-estado">
           <div class="card-body d-flex flex-wrap align-items-center gap-2 py-3">
-            <span class="fw-semibold me-1">3 · Resultado:</span>
-            <span id="badge-estado-solver" class="badge fs-6"></span>
-            <span id="badge-estado-ejecucion" class="badge text-bg-secondary"></span>
-            <span id="badge-duracion" class="badge text-bg-light text-body"></span>
-            <span class="ms-auto small text-body-secondary" id="texto-fingerprint" title="Huella SHA-256 de los parámetros que originaron este resultado"></span>
+            <span class="rotulo-resultado"><span class="chip-paso me-1">3</span>Resultado</span>
+            <span id="badge-estado-solver" class="badge"></span>
+            <span id="badge-estado-ejecucion" class="badge chip-neutro"></span>
+            <span id="badge-duracion" class="badge chip-neutro"></span>
+            <span class="ms-auto pista-fingerprint" id="texto-fingerprint" title="Huella SHA-256 de los parámetros que originaron este resultado"></span>
           </div>
         </div>
 
         <!-- KPIs (solo con óptimo) -->
         <div id="kpis" class="row g-3 mb-3 d-none">
           <div class="col-12 col-md-5">
-            <div class="card border-0 shadow-sm h-100 kpi kpi-margen">
+            <div class="card tarjeta h-100 kpi kpi-margen">
               <div class="card-body">
-                <p class="text-uppercase small text-body-secondary mb-1">Margen de contribuci&oacute;n m&aacute;ximo</p>
-                <p class="h2 mb-0 fw-bold" id="kpi-z">$0</p>
-                <p class="small text-body-secondary mb-0">COP por d&iacute;a</p>
+                <p class="kpi-etiqueta">Funci&oacute;n objetivo &middot; margen m&aacute;ximo</p>
+                <p class="kpi-valor kpi-valor-z" id="kpi-z">$0</p>
+                <p class="kpi-nota">COP por d&iacute;a</p>
               </div>
             </div>
           </div>
           <div class="col-6 col-md-3">
-            <div class="card border-0 shadow-sm h-100 kpi">
+            <div class="card tarjeta h-100 kpi">
               <div class="card-body">
-                <p class="text-uppercase small text-body-secondary mb-1">Restricciones activas</p>
-                <p class="h2 mb-0 fw-bold" id="kpi-activas">0</p>
-                <p class="small text-body-secondary mb-0" id="kpi-activas-detalle">de —</p>
+                <p class="kpi-etiqueta">Restricciones activas</p>
+                <p class="kpi-valor" id="kpi-activas">0</p>
+                <p class="kpi-nota" id="kpi-activas-detalle">de —</p>
               </div>
             </div>
           </div>
           <div class="col-6 col-md-4">
-            <div class="card border-0 shadow-sm h-100 kpi">
+            <div class="card tarjeta h-100 kpi">
               <div class="card-body">
-                <p class="text-uppercase small text-body-secondary mb-1">Verificaci&oacute;n independiente</p>
-                <p class="h4 mb-1 fw-bold" id="kpi-verificacion">—</p>
-                <p class="small text-body-secondary mb-0" id="kpi-verificacion-detalle">rec&aacute;lculo aritm&eacute;tico externo al solver</p>
+                <p class="kpi-etiqueta">Verificaci&oacute;n independiente</p>
+                <p class="kpi-valor" id="kpi-verificacion">—</p>
+                <p class="kpi-nota" id="kpi-verificacion-detalle">rec&aacute;lculo aritm&eacute;tico externo al solver</p>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Plan de producción (solo con óptimo) -->
-        <div class="card border-0 shadow-sm mb-3 d-none" id="tarjeta-produccion">
-          <div class="card-header bg-white border-bottom-0 pt-3">
-            <h3 class="h6 mb-0">Plan de producci&oacute;n recomendado</h3>
+        <div class="card tarjeta mb-3 d-none" id="tarjeta-produccion">
+          <div class="card-header">
+            <h3 class="titulo-seccion">Plan de producci&oacute;n recomendado</h3>
+            <p class="descripcion-seccion">Variables de decisi&oacute;n, aporte al margen y valores reducidos.</p>
           </div>
-          <div class="card-body pt-2">
-            <div class="table-responsive">
-              <table class="table table-sm table-borderless align-middle mb-3" aria-label="Producción óptima por producto">
+          <div class="card-body">
+            <div class="table-responsive mb-3">
+              <table class="table table-sm align-middle tabla-datos" aria-label="Producción óptima por producto">
                 <thead>
-                  <tr class="table-light border-bottom">
+                  <tr>
                     <th>Producto</th>
                     <th class="text-end">Cantidad</th>
                     <th class="text-end">Margen unitario</th>
@@ -232,67 +269,78 @@
         </div>
 
         <!-- Restricciones (solo con óptimo) -->
-        <div class="card border-0 shadow-sm mb-3 d-none" id="tarjeta-restricciones">
-          <div class="card-header bg-white border-bottom-0 pt-3">
-            <h3 class="h6 mb-0">Restricciones: consumo, holgura y precios duales</h3>
+        <div class="card tarjeta mb-3 d-none" id="tarjeta-restricciones">
+          <div class="card-header">
+            <h3 class="titulo-seccion">Restricciones</h3>
+            <p class="descripcion-seccion">Consumo frente a disponibilidad, holguras y precios duales.</p>
           </div>
-          <div class="card-body pt-2">
+          <div class="card-body">
             <div class="table-responsive">
-              <table class="table table-sm table-bordered align-middle" aria-label="Estado de las restricciones">
-                <thead class="table-light">
+              <table class="table table-sm align-middle tabla-datos" aria-label="Estado de las restricciones">
+                <thead>
                   <tr>
                     <th>Restricci&oacute;n</th>
                     <th class="text-end">Uso / RHS</th>
                     <th class="text-end">Holgura</th>
                     <th class="text-center">Estado</th>
-                    <th class="text-end">Precio dual <span class="fw-normal">(COP)</span></th>
+                    <th class="text-end">Precio dual <span class="pista-col">COP</span></th>
                   </tr>
                 </thead>
                 <tbody id="tabla-restricciones"></tbody>
               </table>
             </div>
-            <p class="small text-body-secondary mb-0">
-              <span class="badge text-bg-danger">Activa</span> limita la decisi&oacute;n (holgura 0);
-              <span class="badge text-bg-secondary">Holgura</span> no condiciona en este &oacute;ptimo.
+            <p class="leyenda-restricciones mb-0">
+              <span class="chip chip-activa">Activa</span> limita la decisi&oacute;n (holgura 0);
+              <span class="chip chip-holgura">Holgura</span> no condiciona en este &oacute;ptimo.
               El precio dual indica el cambio del margen por unidad adicional, dentro del rango de validez.
             </p>
           </div>
         </div>
 
         <!-- Utilización de recursos (solo con óptimo) -->
-        <div class="card border-0 shadow-sm mb-3 d-none" id="tarjeta-utilizacion">
-          <div class="card-header bg-white border-bottom-0 pt-3">
-            <h3 class="h6 mb-0">Utilizaci&oacute;n de recursos</h3>
+        <div class="card tarjeta mb-3 d-none" id="tarjeta-utilizacion">
+          <div class="card-header">
+            <h3 class="titulo-seccion">Utilizaci&oacute;n de recursos</h3>
+            <p class="descripcion-seccion">Porcentaje de cada disponibilidad consumido por el plan &oacute;ptimo.</p>
           </div>
-          <div class="card-body pt-2 d-flex flex-column gap-3" id="barras-utilizacion"></div>
+          <div class="card-body d-flex flex-column gap-3" id="barras-utilizacion"></div>
+          <p class="leyenda-grafica mb-0">
+            <span class="muestra-normal" aria-hidden="true"></span>uso parcial del recurso
+            <span class="muestra-saturada" aria-hidden="true"></span>recurso saturado (utilizaci&oacute;n ≥ 99,5&nbsp;%)
+          </p>
         </div>
 
         <!-- Certificados -->
-        <div class="card border-0 shadow-sm mb-3 d-none" id="tarjeta-certificados">
-          <div class="card-header bg-white border-bottom-0 pt-3">
-            <h3 class="h6 mb-0">Certificados de &oacute;ptimo</h3>
+        <div class="card tarjeta mb-3 d-none" id="tarjeta-certificados">
+          <div class="card-header">
+            <h3 class="titulo-seccion">Certificados de &oacute;ptimo</h3>
+            <p class="descripcion-seccion">Comprobaciones de integridad y optimalidad ejecutadas sobre la soluci&oacute;n.</p>
           </div>
-          <div class="card-body pt-2">
+          <div class="card-body">
             <div class="row g-3">
-              <div class="col-12 col-lg-6">
-                <h4 class="small text-uppercase text-body-secondary mb-2">Verificaci&oacute;n independiente (integridad)</h4>
-                <ul class="list-unstyled small mb-0" id="lista-verificacion"></ul>
+              <div class="col-12">
+                <div class="panel-certificado">
+                  <h4 class="titulo-panel">Verificaci&oacute;n independiente <span>integridad aritm&eacute;tica</span></h4>
+                  <ul class="list-unstyled mb-0 lista-certificados" id="lista-verificacion"></ul>
+                </div>
               </div>
-              <div class="col-12 col-lg-6">
-                <h4 class="small text-uppercase text-body-secondary mb-2">Enumeraci&oacute;n exhaustiva de v&eacute;rtices (optimalidad)</h4>
-                <ul class="list-unstyled small mb-0" id="lista-enumeracion"></ul>
+              <div class="col-12">
+                <div class="panel-certificado">
+                  <h4 class="titulo-panel">Enumeraci&oacute;n exhaustiva de v&eacute;rtices <span>optimalidad</span></h4>
+                  <ul class="list-unstyled mb-0 lista-certificados" id="lista-enumeracion"></ul>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Interpretación empresarial (siempre visible si existe) -->
-        <div class="card border-0 shadow-sm mb-3" id="tarjeta-interpretacion" hidden>
-          <div class="card-header bg-white border-bottom-0 pt-3">
-            <h3 class="h6 mb-0">Interpretaci&oacute;n empresarial</h3>
+        <div class="card tarjeta mb-3" id="tarjeta-interpretacion" hidden>
+          <div class="card-header">
+            <h3 class="titulo-seccion">Interpretaci&oacute;n empresarial</h3>
           </div>
-          <div class="card-body pt-2">
-            <p id="texto-interpretacion" class="mb-0" style="line-height:1.7"></p>
+          <div class="card-body">
+            <p id="texto-interpretacion"></p>
           </div>
         </div>
 
@@ -301,9 +349,9 @@
   </div>
 </main>
 
-<footer class="text-body-secondary small text-center py-4 border-top mt-4">
-  OptiL&aacute;cteos &mdash; proyecto acad&eacute;mico (empresa agroindustrial l&aacute;ctea de Monter&iacute;a, C&oacute;rdoba).
-  Motor: PuLP + CBC &middot; API: FastAPI &middot; Interfaz: Bootstrap 5.
+<footer class="pie-app">
+  <p class="mb-0">OptiL&aacute;cteos &mdash; proyecto acad&eacute;mico &middot; empresa agroindustrial l&aacute;ctea de Monter&iacute;a, C&oacute;rdoba</p>
+  <p class="mb-0">Motor: PuLP + CBC &middot; API: FastAPI &middot; Interfaz: Bootstrap 5</p>
 </footer>
 
 <script src="/vendor/js/bootstrap.bundle.min.js"></script>

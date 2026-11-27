@@ -53,6 +53,7 @@ optilacteos/
 ├── docs/                     # Documentación por fases + evidencias
 ├── scripts/                  # Verificación de entorno y validación formal
 └── frontend/                 # Interfaz (MVP): index.html + css/js + vendor
+│                             # (Bootstrap 5 e Inter locales, sin CDN)
 ```
 
 ## Requisitos

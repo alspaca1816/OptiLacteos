@@ -155,6 +155,7 @@
       const resultado = await API.optimizar(peticion);
       ultimoEscenario = escenario;
       UI.pintarResultado(resultado, escenario);
+      activarSeccion("seccion-resultados");
     } catch (e) {
       // ERROR_SOLVER llega con trazabilidad del núcleo en e.resultado.
       if (e.resultado) {
@@ -225,9 +226,23 @@
     }
   }
 
+  /* ---------- Navegación de secciones ---------- */
+
+  /** Marca como activo el enlace de la sección indicada. */
+  function activarSeccion(destino) {
+    for (const enlace of document.querySelectorAll(".enlace-seccion")) {
+      enlace.classList.toggle("activo", enlace.dataset.destino === destino);
+    }
+  }
+
   /* ---------- Eventos ---------- */
 
   document.addEventListener("click", (ev) => {
+    const enlaceSeccion = ev.target.closest(".enlace-seccion");
+    if (enlaceSeccion) {
+      activarSeccion(enlaceSeccion.dataset.destino);
+      return;
+    }
     if (ev.target.closest("#btn-agregar-producto")) agregarProducto();
     else if (ev.target.closest("#btn-agregar-recurso")) agregarRecurso();
     else if (ev.target.closest("#btn-cargar-base")) cargarEscenarioBase();
