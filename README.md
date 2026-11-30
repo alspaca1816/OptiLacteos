@@ -28,7 +28,8 @@ Incluye: optimización bajo demanda (`POST /api/optimizar`), escenario base
 independiente, certificado de optimalidad por enumeración de vértices,
 análisis de restricciones (activas/holguras/duales), utilización de recursos,
 interpretación empresarial, manejo de errores con cuerpo uniforme y frontend
-responsivo con Bootstrap 5 **local** (funciona sin internet).
+responsivo concebido como un informe técnico de planta (hoja de planificación),
+con Bootstrap 5 **local** y tipografías locales (funciona sin internet).
 
 Pendiente (diseñado, no implementado): persistencia MySQL + migraciones,
 historial de ejecuciones, comparación de escenarios, reportes imprimibles,
@@ -53,7 +54,8 @@ optilacteos/
 ├── docs/                     # Documentación por fases + evidencias
 ├── scripts/                  # Verificación de entorno y validación formal
 └── frontend/                 # Interfaz (MVP): index.html + css/js + vendor
-│                             # (Bootstrap 5 e Inter locales, sin CDN)
+│                             # (Bootstrap 5 + Source Serif 4, Inter e IBM Plex
+│                             #  Mono locales; sin CDN)
 ```
 
 ## Requisitos
@@ -193,6 +195,13 @@ print(resultado.interpretacion)     # texto empresarial en español
   de negocio viven solo en el núcleo (barrera matemática), con errores en
   español acumulados en el 422.
 - **Bootstrap 5 local** (`frontend/vendor/`): la demo funciona sin internet.
+- **Sistema visual propio** (`frontend/css/estilos.css`): metáfora de informe
+  técnico de planta; papel cálido, tinta verde y retícula de escritorio, con
+  numeración de hojas (01 escenario, 02 resultados), cuadros y anexos. El color
+  se reserva para el significado operativo (verde = factible, arcilla =
+  inviable/saturado, maíz = atención). Tipografía editorial Source Serif 4,
+  Inter para la interfaz e IBM Plex Mono para los datos, con foco visible y
+  contraste AA.
 
 ## Licencia y contexto
 

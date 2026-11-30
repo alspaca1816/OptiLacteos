@@ -364,7 +364,12 @@ const UI = (() => {
     div.innerHTML = `<div class="cuerpo-aviso">${ICONOS_AVISO[tipo] || ""}<div><strong>${escapar(titulo)}</strong>${lista}</div></div>
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>`;
     $("zona-avisos").replaceChildren(div);
-    div.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    // Solo subimos cuando el aviso quedó por encima del viewport (p. ej. tras
+    // ejecutar desde el pie del formulario). Al cargar, el aviso está debajo:
+    // desplazarlo ocultaría la portada tras la cabecera fija.
+    if (div.getBoundingClientRect().top < 0) {
+      div.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   }
 
   return {

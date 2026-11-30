@@ -38,9 +38,24 @@
     UI.pintarMatrizConsumos(productos, recursos);
   }
 
+  /** Refresca los contadores de filas de las secciones del formulario. */
+  function actualizarContadores() {
+    const contadorProductos = $("contador-productos");
+    const contadorRecursos = $("contador-recursos");
+    if (contadorProductos) {
+      contadorProductos.textContent =
+        document.querySelectorAll("#tabla-productos tr").length;
+    }
+    if (contadorRecursos) {
+      contadorRecursos.textContent =
+        document.querySelectorAll("#tabla-recursos tr").length;
+    }
+  }
+
   function actualizarBotonEjecutar() {
     const hayProducto = document.querySelectorAll("#tabla-productos tr").length > 0;
     $("btn-ejecutar").disabled = !hayProducto || ejecutando;
+    actualizarContadores();
   }
 
   /* ---------- Construcción de la petición ---------- */
